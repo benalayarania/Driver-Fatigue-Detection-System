@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Downloaded at first run by the script
+face_landmarker.task
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
