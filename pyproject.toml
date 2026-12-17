@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fatigue-monitor"
+version = "3.0.0"
+description = "Webcam-based driver drowsiness detection: eye and mouth ratios, head pose and graded alerts."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Rania Ben Alaya" }]
+dependencies = [
+  "mediapipe>=0.10.14", # also installs OpenCV
+  "numpy>=1.26",
+  "PySide6-Essentials>=6.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.gui-scripts]
+fatigue-monitor = "fatigue_monitor.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

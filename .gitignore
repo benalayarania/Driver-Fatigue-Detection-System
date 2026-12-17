@@ -1,13 +1,14 @@
-__pycache__/
-*.pyc
 .venv/
-venv/
-.env
-
-# Downloaded at first run by the script
-face_landmarker.task
-
-.DS_Store
-Thumbs.db
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+models/*.task
+*.log
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
