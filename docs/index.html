@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver Fatigue Monitor · live demo · Rania Ben Alaya</title>
+<meta name="description" content="Try the driver fatigue monitor in your browser: eye closure, yawning and head position from a webcam or a built-in simulation.">
+<meta property="og:title" content="Driver Fatigue Monitor · live demo">
+<meta property="og:description" content="Detects long eye closures, yawning and head drops, live in the browser.">
+<meta property="og:image" content="https://benalayarania.github.io/Driver-Fatigue-Detection-System/critical.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171d24'/%3E%3Cpath d='M5 16q11-11 22 0-11 11-22 0z' fill='none' stroke='%235fb4e8' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%235fb4e8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <header class="top">
+    <div><h1>Driver Fatigue Monitor</h1><p class="muted">Watches for long eye closures, yawning and a dropping head.</p></div>
+    <nav aria-label="Links"><a href="https://benalayarania.github.io/Portfolio-Minimal/">Portfolio</a><a href="https://github.com/benalayarania/Driver-Fatigue-Detection-System">Code on GitHub</a></nav>
+  </header>
+  <main>
+    <div class="bar">
+      <button type="button" id="cam" class="primary">Use my webcam</button>
+      <button type="button" id="sim">Restart simulation</button>
+      <button type="button" id="cal" disabled>Calibrate</button>
+      <button type="button" id="snd" aria-pressed="false">Sound off</button>
+      <span class="muted" id="status" role="status"></span>
+    </div>
+    <div class="grid">
+      <section class="card stage" aria-label="Picture"><canvas id="view" width="640" height="480" role="img" aria-label="Face being watched"></canvas><span class="tag" id="tag">Simulation</span></section>
+      <div class="side">
+        <section class="card level" id="level" data-level="0" aria-live="polite"><strong id="name">Awake</strong><p id="advice">No signs of fatigue.</p><ul id="signs"></ul></section>
+        <section class="card gauges" id="gauges" aria-label="Measurements"></section>
+      </div>
+    </div>
+    <div class="grid low">
+      <section class="card"><h2>Eye opening, last 30 seconds</h2><canvas id="chart" height="150" role="img" aria-label="Eye opening over time with the closed-eye limit"></canvas><p class="muted">Below the dashed line, the eyes count as closed.</p></section>
+      <section class="card"><h2>Session log</h2><ol id="log"><li class="muted">No alerts yet.</li></ol></section>
+    </div>
+    <section class="card">
+      <h2>About this demo</h2>
+      <p>The original is a desktop app in Python (MediaPipe, OpenCV, Qt). This page is a browser version of its detection rules, and an automated test checks that both reach the same results. The simulation is a 60-second script with a yawn, a long blink, a head drop and a driver falling asleep.</p>
+      <p><strong>Private:</strong> webcam pictures are analysed on your device. They are never saved or sent. Starting the webcam downloads the MediaPipe library from jsDelivr and the face model from Google.</p>
+      <p><strong>Student project, for demonstration only.</strong> It is not a certified safety system, and its accuracy has not been measured on real drivers. Never rely on it while driving.</p>
+    </section>
+  </main>
+  <footer class="muted">Built by Rania Ben Alaya</footer>
+</div>
+</body>
+</html>

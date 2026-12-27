@@ -2,6 +2,8 @@
 
 A desktop application that watches a driver's face through a webcam and warns about signs of drowsiness: long eye closures, yawning and a dropping head. Built with Python, MediaPipe, OpenCV and Qt.
 
+**[Try the live demo in your browser](https://benalayarania.github.io/Driver-Fatigue-Detection-System/)** with your webcam or the built-in simulation, nothing to install.
+
 ![The application showing a critical alert during the simulation](docs/critical.png)
 
 > **Student project, for demonstration only.** It is not a medical device or a certified safety system, its thresholds have not been validated on drivers, and it cannot prevent accidents. Never rely on it to stay safe while driving.
@@ -48,6 +50,10 @@ python -m fatigue_monitor --video drive.mp4  # recorded video
 The first time you use a webcam or a video, the app downloads Google's face model (about 4 MB) and checks its SHA-256 fingerprint. After that it works offline.
 
 **For better results**, sit facing the camera in even light, press **Calibrate**, and look ahead normally for five seconds.
+
+## Web demo
+
+The page in `docs/` is a browser version of the detection rules, hosted with GitHub Pages. It uses MediaPipe for the web and the default thresholds, and pictures stay on your device. `tests/test_web.py` feeds the same data to the Python and JavaScript analysers and checks that the results match (it needs Node.js). Video files, adjustable thresholds and saved calibration are only in the desktop app.
 
 ## How it works
 
@@ -101,7 +107,8 @@ src/fatigue_monitor/
 ├── sound.py          alert tones and when to play them
 ├── worker.py         background thread
 └── ui/               window, gauges, timeline, settings form
-tests/                64 tests
+docs/                 web demo
+tests/                68 tests
 tools/screenshots.py  regenerates the pictures above
 ```
 
