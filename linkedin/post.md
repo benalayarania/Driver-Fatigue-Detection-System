@@ -22,9 +22,6 @@ What I learned from rebuilding it:
 You can try it in your browser, with your webcam or the built-in simulation:
 👉 https://benalayarania.github.io/Driver-Fatigue-Detection-System/
 
-Code:
-💻 https://github.com/benalayarania/Driver-Fatigue-Detection-System
-
 This is a student project for demonstration, not a certified safety system. The next step is to measure its accuracy on a public dataset.
 
 What would you add to it? 👇
